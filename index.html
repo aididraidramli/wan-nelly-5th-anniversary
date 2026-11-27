@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 5th Anniversary, Wan Nelly 💛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d1321; --navy2:#161d2e; --gold:#d4af6a; --gold-soft:#e8cf9c; --cream:#f3ead9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy); color:var(--cream);
+    font-family:'Jost',sans-serif; overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:center;gap:40px;padding:22px 0;
+    background:rgba(13,19,33,0.75);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(212,175,106,0.25);
+  }
+  nav a{color:var(--gold-soft);text-decoration:none;font-size:13px;letter-spacing:2px;text-transform:uppercase;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;height:100vh;display:flex;align-items:center;justify-content:center;
+    text-align:center;overflow:hidden;
+  }
+  .hero video{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    min-width:100%;min-height:100%;object-fit:cover;filter:brightness(0.38) saturate(1.05);
+  }
+  .hero::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at center, rgba(13,19,33,0.1) 0%, rgba(13,19,33,0.85) 85%);
+  }
+  .hero-content{position:relative;z-index:2;padding:0 24px;}
+  .hero .eyebrow{letter-spacing:6px;font-size:13px;color:var(--gold-soft);text-transform:uppercase;margin-bottom:18px;opacity:0.9;}
+  .hero h1{font-size:clamp(42px,9vw,96px);font-weight:600;line-height:1.05;color:var(--cream);}
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero .sub{margin-top:22px;font-size:18px;letter-spacing:2px;color:var(--gold-soft);font-family:'Cormorant Garamond',serif;font-style:italic;}
+  .scrolldown{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
+    width:1px;height:50px;background:linear-gradient(var(--gold),transparent);}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:120px 24px;max-width:1100px;margin:0 auto;position:relative;}
+  .section-title{text-align:center;margin-bottom:70px;}
+  .section-title .eyebrow{letter-spacing:5px;font-size:12px;color:var(--gold);text-transform:uppercase;}
+  .section-title h2{font-size:clamp(32px,5vw,54px);font-weight:600;margin-top:10px;}
+  .section-title h2 em{color:var(--gold);font-style:italic;}
+  .divider{width:60px;height:1px;background:var(--gold);margin:24px auto 0;}
+
+  /* ---------- LETTER ---------- */
+  .letter{
+    background:var(--navy2);border:1px solid rgba(212,175,106,0.25);border-radius:4px;
+    padding:60px 50px;text-align:center;
+  }
+  .letter p{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.9;color:#e8e2d4;margin-bottom:20px;}
+  .letter .sign{margin-top:30px;font-size:20px;color:var(--gold);font-style:italic;}
+
+  /* ---------- TIMELINE / GALLERY ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .gallery .item{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:3/4;border:1px solid rgba(212,175,106,0.15);}
+  .gallery .item.wide{grid-column:span 2;aspect-ratio:16/10;}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s ease, filter 0.6s ease;filter:brightness(0.92) saturate(0.95);}
+  .gallery .item:hover img{transform:scale(1.06);filter:brightness(1);}
+  .gallery .item::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(13,19,33,0.5);pointer-events:none;}
+
+  /* ---------- VIDEO MOMENTS ---------- */
+  .moments{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+  .moment-card{background:var(--navy2);border:1px solid rgba(212,175,106,0.25);border-radius:4px;overflow:hidden;}
+  .moment-card video{width:100%;display:block;background:#000;}
+  .moment-card .cap{padding:18px 20px;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-soft);font-size:18px;text-align:center;}
+
+  /* ---------- COUNTER ---------- */
+  .counter{text-align:center;}
+  .counter-box{display:inline-flex;gap:36px;flex-wrap:wrap;justify-content:center;margin-top:30px;}
+  .counter-num{font-family:'Cormorant Garamond',serif;font-size:56px;color:var(--gold);font-weight:600;}
+  .counter-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-soft);margin-top:6px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{text-align:center;padding:80px 24px 60px;border-top:1px solid rgba(212,175,106,0.2);}
+  footer .heart{font-size:30px;color:var(--gold);margin-bottom:14px;}
+  footer p{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--gold-soft);}
+  footer .small{margin-top:18px;font-size:12px;letter-spacing:2px;color:#7b7566;font-family:'Jost',sans-serif;font-style:normal;}
+
+  @media(max-width:720px){
+    .gallery{grid-template-columns:repeat(2,1fr);}
+    .gallery .item.wide{grid-column:span 2;}
+    .moments{grid-template-columns:1fr;}
+    section{padding:80px 20px;}
+    nav{gap:20px;}
+    nav a{font-size:11px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#surat">Surat</a>
+  <a href="#kenangan">Kenangan</a>
+  <a href="#momen">Momen</a>
+</nav>
+
+<div class="hero">
+  <video autoplay muted loop playsinline poster="media/hero-poster.jpg">
+    <source src="media/vid2_web.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <div class="eyebrow">5 Tahun Bersama</div>
+    <h1>Happy <em>Anniversary</em><br>Wan Nelly</h1>
+    <div class="sub">"Setiap detik dengan kau, satu kenangan yang aku simpan."</div>
+  </div>
+  <div class="scrolldown"></div>
+</div>
+
+<section id="surat">
+  <div class="section-title">
+    <div class="eyebrow">Untuk Kamu</div>
+    <h2>Sepucuk <em>Surat</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="letter">
+    <p>5 tahun bukan masa yang singkat. Dari hari pertama kita kenal, sampai hari ni — setiap ketawa, setiap diam, setiap jalan yang kita lalui sama-sama, aku simpan rapi dalam hati.</p>
+    <p>Terima kasih sebab terus ada, terus sabar, terus jadi tempat aku pulang walau apa pun jadi. Setiap gambar dan video dalam page ni cuma sebahagian kecil dari banyak lagi kenangan yang kita akan bina selepas ni.</p>
+    <p>Happy Anniversary, sayang. Here's to many more years together. ❤️</p>
+    <div class="sign">— Dengan penuh cinta</div>
+  </div>
+</section>
+
+<section id="kenangan">
+  <div class="section-title">
+    <div class="eyebrow">Galeri</div>
+    <h2>Kenangan <em>Kita</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery">
+    <div class="item wide"><img src="media/p1.jpg" alt=""></div>
+    <div class="item"><img src="media/p2.jpg" alt=""></div>
+    <div class="item"><img src="media/p3.jpg" alt=""></div>
+    <div class="item"><img src="media/p4.jpg" alt=""></div>
+    <div class="item"><img src="media/p5.jpg" alt=""></div>
+    <div class="item wide"><img src="media/p6.jpg" alt=""></div>
+    <div class="item"><img src="media/p7.jpg" alt=""></div>
+  </div>
+</section>
+
+<section id="momen">
+  <div class="section-title">
+    <div class="eyebrow">Rakaman</div>
+    <h2>Momen <em>Bahagia</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="moments">
+    <div class="moment-card">
+      <video controls playsinline poster="media/hero-poster.jpg"><source src="media/vid1_web.mp4" type="video/mp4"></video>
+      <div class="cap">Ketawa yang tak pernah habis</div>
+    </div>
+    <div class="moment-card">
+      <video controls playsinline><source src="media/vid2_web.mp4" type="video/mp4"></video>
+      <div class="cap">Setiap langkah, bersama</div>
+    </div>
+  </div>
+</section>
+
+<section class="counter">
+  <div class="section-title">
+    <div class="eyebrow">Sejak Hari Itu</div>
+    <h2>5 Tahun <em>Berharga</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="counter-box">
+    <div><div class="counter-num">5</div><div class="counter-label">Tahun</div></div>
+    <div><div class="counter-num">60+</div><div class="counter-label">Bulan</div></div>
+    <div><div class="counter-num">∞</div><div class="counter-label">Kenangan</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="heart">❤</div>
+  <p>"I love you more than yesterday, less than tomorrow."</p>
+  <div class="small">HAPPY ANNIVERSARY &nbsp;·&nbsp; WAN NELLY &nbsp;·&nbsp; 5 YEARS</div>
+</footer>
+
+</body>
+</html>
