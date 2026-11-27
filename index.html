@@ -106,7 +106,23 @@
   <a href="#surat">Surat</a>
   <a href="#kenangan">Kenangan</a>
   <a href="#momen">Momen</a>
+  <a href="#" id="musicToggle" style="border:1px solid rgba(212,175,106,0.5);padding:4px 14px;border-radius:20px;">🔇 Lagu</a>
 </nav>
+
+<audio id="bgMusic" src="media/hasrat.mp3" loop preload="auto"></audio>
+<script>
+  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicToggle');
+  let playing = false;
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!playing) {
+      audio.play().then(() => { playing = true; btn.textContent = '🎵 Lagu'; }).catch(()=>{});
+    } else {
+      audio.pause(); playing = false; btn.textContent = '🔇 Lagu';
+    }
+  });
+</script>
 
 <div class="hero">
   <video autoplay muted loop playsinline poster="media/hero-poster.jpg">
