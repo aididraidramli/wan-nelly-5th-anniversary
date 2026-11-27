@@ -102,6 +102,27 @@
 </head>
 <body>
 
+<div id="splash" style="position:fixed;inset:0;z-index:999;background:#0d1321;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity 0.8s ease;">
+  <div style="position:absolute;inset:0;background-image:url('media/p10.jpg');background-size:cover;background-position:center 20%;filter:brightness(0.35) saturate(0.9);"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(13,19,33,0.2) 0%, rgba(13,19,33,0.92) 90%);"></div>
+  <div style="position:relative;z-index:2;padding:0 24px;">
+    <div style="font-size:34px;color:#d4af6a;margin-bottom:18px;">❤</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#e8cf9c;letter-spacing:2px;font-size:18px;margin-bottom:14px;">5 Tahun Bersama</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,8vw,56px);color:#f3ead9;font-weight:600;line-height:1.1;">Happy Anniversary<br><em style="color:#d4af6a;font-style:italic;">Wan Nelly</em></div>
+    <div style="margin-top:40px;display:inline-block;border:1px solid rgba(212,175,106,0.6);padding:12px 34px;border-radius:30px;color:#e8cf9c;letter-spacing:3px;font-size:13px;text-transform:uppercase;">Tap Untuk Buka 💛</div>
+  </div>
+</div>
+<script>
+  document.getElementById('splash').addEventListener('click', function(){
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicToggle');
+    audio.play().then(()=>{ window.__playing = true; if(btn) btn.textContent='🎵 Lagu'; }).catch(()=>{});
+    this.style.opacity = '0';
+    const self = this;
+    setTimeout(()=>{ self.style.display = 'none'; }, 800);
+  }, { once:true });
+</script>
+
 <nav>
   <a href="#surat">Surat</a>
   <a href="#kenangan">Kenangan</a>
@@ -113,13 +134,12 @@
 <script>
   const audio = document.getElementById('bgMusic');
   const btn = document.getElementById('musicToggle');
-  let playing = false;
   btn.addEventListener('click', (e) => {
     e.preventDefault();
-    if (!playing) {
-      audio.play().then(() => { playing = true; btn.textContent = '🎵 Lagu'; }).catch(()=>{});
+    if (audio.paused) {
+      audio.play().then(() => { btn.textContent = '🎵 Lagu'; }).catch(()=>{});
     } else {
-      audio.pause(); playing = false; btn.textContent = '🔇 Lagu';
+      audio.pause(); btn.textContent = '🔇 Lagu';
     }
   });
 </script>
